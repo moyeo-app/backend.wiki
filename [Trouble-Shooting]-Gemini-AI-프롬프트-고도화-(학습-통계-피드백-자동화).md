@@ -227,6 +227,8 @@ public Report generateResponse(RoutineStat stat) {
 - `Report` 엔티티에 AI 응답(`routineAnalysis`, `emotionalFeedback`, `nextWeekRoutine`)이 그대로 저장
 - 프론트에서는 JSON key 기준으로 바로 출력 가능
 
+-> 요청 50건 테스트에서 모두 성공적으로 응답
+
 ---
 
 ## ✨ 결론
