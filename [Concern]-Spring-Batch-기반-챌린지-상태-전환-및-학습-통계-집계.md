@@ -133,6 +133,25 @@ public class ChallengeStatusTransitionTasklet implements Tasklet {
     }
 }
 
+
+// src/main/java/com/moyeo/backend/challenge/batch/ParticipationStatusTransitionTasklet
+@Component
+@StepScope
+@RequiredArgsConstructor
+public class ParticipationStatusTransitionTasklet implements Tasklet {
+
+    private final ChallengeParticipationService participationService;
+
+    @Value("#{jobParameters['targetDate']}")
+    private String targetDate;
+
+    @Override
+    public RepeatStatus execute(StepContribution contribution, ChunkContext chunkContext) throws Exception {
+        LocalDate date = LocalDate.parse(targetDate);
+        participationService.updateStatus(date);
+        return RepeatStatus.FINISHED;
+    }
+}
 ```
 
 **Repository**
